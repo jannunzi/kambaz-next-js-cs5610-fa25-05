@@ -5,7 +5,7 @@ export default function LabsLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <div className="labs-layout mt-2">
+    <div className="labs-layout mt-2 container-fluid">
       <TOC />
       {children}
     </div>
