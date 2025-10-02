@@ -19,6 +19,16 @@ export default function Labs() {
             Lab 3: JavaScript Fundamentals
           </Link>
         </li>
+        <li>
+          <Link href="/" id="wd-kambaz-link">
+            Kambaz
+          </Link>
+        </li>
+        <li>
+          <a href="https://github.com/jannunzi" id="wd-github-link">
+            My GitHub Repository
+          </a>
+        </li>
       </ul>
     </div>
   );
