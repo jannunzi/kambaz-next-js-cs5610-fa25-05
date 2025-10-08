@@ -1,8 +1,13 @@
 import Link from "next/link";
+// import store from "./store";
+// import { Provider } from "react-redux";
+// import HelloRedux from "./Lab4/ReduxExamples/HelloRedux/hello";
 export default function Labs() {
   return (
+    // <Provider store={store}>
     <div id="wd-labs">
       <h1>Labs</h1>
+      {/* <HelloRedux /> */}
       <ul>
         <li>
           <Link href="/Labs/Lab1" id="wd-lab1-link">
@@ -31,5 +36,6 @@ export default function Labs() {
         </li>
       </ul>
     </div>
+    // </Provider>
   );
 }
