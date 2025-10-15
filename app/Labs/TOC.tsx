@@ -18,13 +18,11 @@ export default function TOC() {
           Lab 3
         </Link>
       </li>
-      {/* <li>
-        <Link as={Link} href="/Labs/Lab4" id="wd-lab4-link">
+      <li>
+        <Link href="/Labs/Lab4" id="wd-lab4-link">
           Lab 4
         </Link>
-      </li> */}{" "}
-      {/* <li>
-      </li> */}
+      </li>
       <li>
         <Link href="/" id="wd-kambaz-link">
           Kambaz
