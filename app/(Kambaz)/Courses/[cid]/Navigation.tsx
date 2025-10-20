@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { useParams } from "next/navigation";
 export default function CourseNavigation() {
+  const { cid } = useParams();
   return (
     <div
       id="wd-courses-navigation"
@@ -7,56 +9,56 @@ export default function CourseNavigation() {
     >
       <Link
         className="list-group-item active"
-        href="/Courses/1234/Home"
+        href={`/Courses/${cid}/Home`}
         id="wd-course-home-link"
       >
         Home
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/Modules"
+        href={`/Courses/${cid}/Modules`}
         id="wd-course-modules-link"
       >
         Modules
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/Piazza"
+        href={`/Courses/${cid}/Piazza`}
         id="wd-course-piazza-link"
       >
         Piazza
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/Zoom"
+        href={`/Courses/${cid}/Zoom`}
         id="wd-course-zoom-link"
       >
         Zoom
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/Assignments"
+        href={`/Courses/${cid}/Assignments`}
         id="wd-course-assignments-link"
       >
         Assignments
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/Quizzes"
+        href={`/Courses/${cid}/Quizzes`}
         id="wd-course-quizzes-link"
       >
         Quizzes
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/Grades"
+        href={`/Courses/${cid}/Grades`}
         id="wd-course-grades-link"
       >
         Grades
       </Link>
       <Link
         className="list-group-item border-0 text-danger"
-        href="/Courses/1234/People/Table"
+        href={`/Courses/${cid}/People/Table`}
         id="wd-course-people-link"
       >
         People

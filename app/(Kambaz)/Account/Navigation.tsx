@@ -1,23 +1,27 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Nav, NavItem, NavLink } from "react-bootstrap";
+import { useSelector } from "react-redux";
 
 export default function AccountNavigation() {
+  const { currentUser } = useSelector((state: any) => state.accountReducer);
+  const links = currentUser ? ["Profile"] : ["Signin", "Signup"];
+  const pathname = usePathname();
   return (
-    <ul>
-      <li>
-        <Link href="Signin" id="wd-signin-link">
-          Sign In
-        </Link>
-      </li>
-      <li>
-        <Link href="Signup" id="wd-signup-link">
-          Sign Up
-        </Link>
-      </li>
-      <li>
-        <Link href="Profile" id="wd-profile-link">
-          Profile
-        </Link>
-      </li>
-    </ul>
+    <Nav variant="pills">
+      {links.map((link) => (
+        <NavItem key={link}>
+          <NavLink
+            as={Link}
+            href={link}
+            id={`wd-${link.toLowerCase()}-link`}
+            active={pathname.endsWith(link.toLowerCase())}
+          >
+            {link}
+          </NavLink>
+        </NavItem>
+      ))}
+    </Nav>
   );
 }
