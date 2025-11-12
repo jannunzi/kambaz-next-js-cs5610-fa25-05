@@ -19,7 +19,6 @@ import {
   updateCourse,
   setCourses,
 } from "../Courses/reducer";
-// import * as db from "../Database";
 import * as client from "../Courses/client";
 import { redirect } from "next/navigation";
 export default function Dashboard() {
