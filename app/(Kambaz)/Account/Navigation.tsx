@@ -16,7 +16,7 @@ export default function AccountNavigation() {
             as={Link}
             href={link}
             id={`wd-${link.toLowerCase()}-link`}
-            active={pathname.endsWith(link.toLowerCase())}
+            active={pathname.endsWith(link)}
           >
             {link}
           </NavLink>
