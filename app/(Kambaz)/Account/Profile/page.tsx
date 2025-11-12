@@ -27,7 +27,7 @@ export default function Profile() {
     fetchProfile();
   }, []);
   return (
-    <div className="wd-profile-screen">
+    <div className="wd-profile-screen ms-3">
       <h3>Profile</h3>
       {profile && (
         <div>
@@ -86,13 +86,13 @@ export default function Profile() {
             <option value="FACULTY">Faculty</option>{" "}
             <option value="STUDENT">Student</option>
           </select>
-          <button className="btn btn-primary" onClick={updateProfile}>
+          <button className="btn btn-success  mb-2" onClick={updateProfile}>
             Update{" "}
           </button>
 
           <Button
             onClick={signout}
-            className="btn btn-danger mb-2"
+            className="btn btn-danger mb-2 ms-2"
             id="wd-signout-btn"
           >
             Sign out
