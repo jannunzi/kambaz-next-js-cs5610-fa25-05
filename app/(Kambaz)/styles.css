@@ -1,8 +1,8 @@
-@media (min-width: 768px) {
-  #wd-kambaz .wd-main-content-offset {
-    padding-left: 140px !important;
-  }
+/* @media (min-width: 768px) { */
+#wd-kambaz .wd-main-content-offset {
+  padding-left: 140px !important;
 }
+/* } */
 
 .list-group-item.active {
   z-index: 2;
