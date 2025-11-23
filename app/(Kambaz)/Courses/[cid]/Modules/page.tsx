@@ -17,6 +17,7 @@ import {
 import { useSelector, useDispatch } from "react-redux";
 import * as client from "../../client";
 import { useEffect } from "react";
+import LessonControlButtons from "./LessonControlButtons";
 
 export default function Modules() {
   const { cid } = useParams();
@@ -34,11 +35,11 @@ export default function Modules() {
     dispatch(setModules([...modules, module]));
   };
   const onRemoveModule = async (moduleId: string) => {
-    await client.deleteModule(moduleId);
+    await client.deleteModule(cid as string, moduleId);
     dispatch(setModules(modules.filter((m: any) => m._id !== moduleId)));
   };
   const onUpdateModule = async (module: any) => {
-    await client.updateModule(module);
+    await client.updateModule(cid as string, module);
     const newModules = modules.map((m: any) =>
       m._id === module._id ? module : m
     );
@@ -91,7 +92,8 @@ export default function Modules() {
                 <ListGroup className="wd-lessons rounded-0">
                   {module.lessons.map((lesson: any) => (
                     <ListGroupItem className="wd-lesson p-3 ps-1">
-                      <BsGripVertical className="me-2 fs-3" /> {lesson.name}{" "}
+                      <BsGripVertical className="me-2 fs-3" /> {lesson.name}
+                      <LessonControlButtons />
                     </ListGroupItem>
                   ))}
                 </ListGroup>
