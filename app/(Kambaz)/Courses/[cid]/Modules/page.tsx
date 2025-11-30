@@ -18,6 +18,7 @@ import { useSelector, useDispatch } from "react-redux";
 import * as client from "../../client";
 import { useEffect } from "react";
 import LessonControlButtons from "./LessonControlButtons";
+import Link from "next/link";
 
 export default function Modules() {
   const { cid } = useParams();
@@ -92,8 +93,24 @@ export default function Modules() {
                 <ListGroup className="wd-lessons rounded-0">
                   {module.lessons.map((lesson: any) => (
                     <ListGroupItem className="wd-lesson p-3 ps-1">
-                      <BsGripVertical className="me-2 fs-3" /> {lesson.name}
-                      <LessonControlButtons />
+                      <BsGripVertical className="me-2 fs-3" />
+                      {lesson.youTubeId && (
+                        <Link
+                          href={
+                            lesson.youTubeId
+                              ? `/Courses/${cid}/YouTube/Details/${lesson.youTubeId}`
+                              : `/Courses/${cid}/YouTube/${lesson.name}`
+                          }
+                        >
+                          {lesson.name}
+                        </Link>
+                      )}
+                      {!lesson.youTubeId && lesson.name}
+
+                      <LessonControlButtons
+                        lesson={lesson}
+                        moduleId={module._id}
+                      />
                     </ListGroupItem>
                   ))}
                 </ListGroup>

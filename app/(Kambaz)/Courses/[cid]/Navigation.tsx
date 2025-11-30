@@ -63,6 +63,13 @@ export default function CourseNavigation() {
       >
         People
       </Link>
+      <Link
+        className="list-group-item border-0 text-danger"
+        href={`/Courses/${cid}/YouTube/Search`}
+        id="wd-course-youtube-link"
+      >
+        YouTube
+      </Link>
     </div>
   );
 }
